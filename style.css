@@ -1,0 +1,581 @@
+:root {
+  --bg-pastel: #fff0f5;
+  --card-pastel: #fffdf9;
+  --pink-main: #ff9ebb;
+  --pink-dark: #e06c92;
+  --lav-main: #cbb4f6;
+  --lav-dark: #8c6ec9;
+  --mint-main: #a8e6cf;
+  --mint-dark: #56ab8c;
+  --peach-main: #ffd3b6;
+  --yellow-main: #fff3b0;
+  --ink: #433447;
+  --pixel-border: 4px solid #433447;
+  --pixel-shadow: 4px 4px 0px #433447;
+  --pixel-shadow-sm: 2px 2px 0px #433447;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f3e5f5;
+  background-image:
+    radial-gradient(#ffcad4 2px, transparent 2px),
+    radial-gradient(#cbb4f6 2px, #fff5f8 2px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  font-family: 'VT323', monospace;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#app-frame {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: var(--bg-pastel);
+  border-left: var(--pixel-border);
+  border-right: var(--pixel-border);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(67, 52, 71, 0.25);
+}
+
+@media (min-width: 450px) {
+  #app-frame {
+    min-height: 92dvh;
+    max-height: 850px;
+    border: var(--pixel-border);
+    border-radius: 18px;
+    box-shadow: 8px 8px 0px #433447;
+  }
+}
+
+/* Barra superior HUD */
+.hud-bar {
+  background: var(--lav-main);
+  border-bottom: var(--pixel-border);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  z-index: 10;
+}
+
+.hud-badge {
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 4px 8px;
+  box-shadow: var(--pixel-shadow-sm);
+}
+
+/* Pantallas */
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  overflow-y: auto;
+}
+
+.screen.active {
+  display: flex;
+  animation: fadeIn 0.25s steps(4);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Tipografía Pixel */
+h1.pixel-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-shadow: 2px 2px 0px #fff;
+  margin: 8px 0 12px;
+}
+
+h2.pixel-subtitle {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 4px 0 8px;
+  color: var(--pink-dark);
+}
+
+p.retro-text {
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 4px 0 12px;
+}
+
+/* Cajas y botones estilo 8-bit */
+.pixel-box {
+  background: var(--card-pastel);
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  padding: 14px;
+  width: 100%;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.pixel-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  padding: 13px 16px;
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  background: var(--mint-main);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.05s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.pixel-btn.pink { background: var(--pink-main); }
+.pixel-btn.lav { background: var(--lav-main); }
+.pixel-btn.yellow { background: var(--yellow-main); }
+.pixel-btn.peach { background: var(--peach-main); }
+.pixel-btn.small {
+  font-size: 9px;
+  padding: 9px 11px;
+  border-width: 3px;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+/* Pantalla 1: Botón NO que huye */
+.start-arena {
+  width: 100%;
+  height: 210px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+#btn-no {
+  position: relative;
+  background: #ffb3ba;
+  transition: left 0.12s ease-out, top 0.12s ease-out;
+  z-index: 5;
+}
+
+/* Pantalla 2: Teclado Numérico de Contraseña */
+.pin-display {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 20px;
+  letter-spacing: 8px;
+  background: #fff;
+  border: var(--pixel-border);
+  padding: 14px 10px;
+  margin: 10px auto 14px;
+  width: 85%;
+  text-align: center;
+  box-shadow: inset 3px 3px 0px #e6dce8;
+  color: var(--pink-dark);
+}
+
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 85%;
+  margin: 0 auto;
+}
+
+.num-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 15px;
+  padding: 15px 0;
+  background: var(--card-pastel);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.num-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+  background: var(--yellow-main);
+}
+
+.num-btn.del { background: #ffb3ba; font-size: 12px; }
+.num-btn.ok { background: var(--mint-main); font-size: 12px; }
+
+.error-msg {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9px;
+  color: #d9385a;
+  min-height: 22px;
+  line-height: 1.4;
+  margin-top: 10px;
+}
+
+/* Pantalla 3: Creador de Personaje Pixel Art 3D */
+.avatar-stage {
+  background: linear-gradient(180deg, #e0f7fa 0%, #fff3e0 75%, #dcedc8 75%, #c5e1a5 100%);
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  width: 200px;
+  height: 205px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#avatar-canvas {
+  width: 184px;
+  height: 184px;
+  image-rendering: pixelated;
+}
+
+.customizer-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 3px solid var(--ink);
+  padding: 5px 10px;
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.custom-label {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9px;
+  text-align: left;
+}
+
+.custom-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.custom-val {
+  font-size: 19px;
+  font-weight: bold;
+  min-width: 74px;
+}
+
+.arrow-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  width: 30px;
+  height: 28px;
+  background: var(--peach-main);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.arrow-btn:active { background: var(--pink-main); }
+
+/* Contenedor de Minijuegos */
+#game-canvas {
+  background: #fffdf7;
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  image-rendering: pixelated;
+  max-width: 100%;
+  touch-action: none;
+}
+
+/* Cruceta D-Pad táctil */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 46px);
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.dpad-btn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  background: var(--lav-main);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dpad-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+  background: var(--pink-main);
+}
+
+/* Grid de Memoria con Fotos (Nivel 4) */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  margin: 8px auto;
+}
+
+.mem-card {
+  aspect-ratio: 1;
+  background: var(--pink-main);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.mem-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mem-card.flipped { background: #fff; }
+.mem-card.matched {
+  background: var(--mint-main);
+  border-color: var(--mint-dark);
+}
+
+/* Minijuego de Cocina (Nivel 5) */
+.cooking-panel {
+  width: 100%;
+  max-width: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.recipe-box {
+  background: var(--yellow-main);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 10px;
+  width: 100%;
+}
+
+.recipe-steps {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 24px;
+}
+
+.step-slot {
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  border: 2px dashed var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-slot.done {
+  background: var(--mint-main);
+  border-style: solid;
+}
+
+.bowl-stage {
+  background: #fff;
+  border: var(--pixel-border);
+  box-shadow: var(--pixel-shadow);
+  width: 100%;
+  padding: 14px;
+  font-size: 38px;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.ing-btn {
+  background: var(--peach-main);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 10px 4px;
+  font-family: 'VT323', monospace;
+  font-size: 19px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ing-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+  background: var(--pink-main);
+}
+
+/* Modal de Carta al final de cada nivel */
+.letter-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(67, 52, 71, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.letter-modal.active {
+  display: flex;
+  animation: fadeIn 0.2s steps(3);
+}
+
+.letter-paper {
+  background: #fffef6;
+  background-image: repeating-linear-gradient(transparent, transparent 27px, #e3d7f4 28px);
+  border: var(--pixel-border);
+  box-shadow: 6px 6px 0px #2a1f2d;
+  width: 100%;
+  max-width: 380px;
+  padding: 18px 16px;
+  position: relative;
+  text-align: left;
+}
+
+.letter-stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--pink-main);
+  border: 2px dashed var(--ink);
+  padding: 4px 6px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  transform: rotate(6deg);
+}
+
+.letter-textarea {
+  width: 100%;
+  min-height: 150px;
+  background: transparent;
+  border: 2px dashed #cbb4f6;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--ink);
+  resize: none;
+  padding: 4px 6px;
+  margin: 10px 0 12px;
+  user-select: text;
+  outline: none;
+}
+
+.letter-textarea:focus {
+  background: rgba(255, 243, 176, 0.35);
+  border-color: var(--pink-dark);
+}
+
+/* Escena Bonita Pre-Final + Lluvia de Cartas */
+#scene-canvas, #rain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.final-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.giant-letter {
+  background: #fffef6;
+  background-image: repeating-linear-gradient(transparent, transparent 27px, #ffd6e4 28px);
+  border: var(--pixel-border);
+  box-shadow: 6px 6px 0px var(--ink);
+  width: 100%;
+  padding: 16px 14px;
+  text-align: left;
+  margin-top: 6px;
+}
+
+.giant-textarea {
+  width: 100%;
+  min-height: 280px;
+  background: transparent;
+  border: 2px dashed var(--pink-main);
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--ink);
+  padding: 6px;
+  resize: vertical;
+  user-select: text;
+  outline: none;
+}
+
+.pixel-heart-anim {
+  display: inline-block;
+  animation: beat 0.8s infinite alternate;
+}
+
+@keyframes beat {
+  from { transform: scale(1); }
+  to { transform: scale(1.18); }
+}
